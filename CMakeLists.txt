@@ -67,6 +67,7 @@ if(CONFIG_EXAMPLES_AI_AGENT_VELA)
     src/voice/audio_playback.c
     src/voice/voice_channel.c
     src/stubs.c
+    src/sdk/velaclaw_client_local.c
     src/ui/qrcode_display.c
   )
 
