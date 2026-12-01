@@ -1347,8 +1347,9 @@ static char* run_react_loop(const char* sys_prompt, cJSON* messages,
     }
 
 send_reply:
-    /* Cache store: save simple query responses for future reuse */
-    if (final_text && msg->content
+    /* Cache store: save simple query responses for future reuse.
+     * Skip watchdog timeouts: final_text is the canned timeout message. */
+    if (final_text && msg->content && !watchdog_fired
         && complexity == LLM_COMPLEXITY_SIMPLE) {
         llm_cache_put(msg->content, strlen(msg->content), final_text);
         if (last_total_tokens > 0) {
