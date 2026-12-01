@@ -14,11 +14,12 @@
 #include <string.h>
 #include <syslog.h>
 
+#include "agent_config.h"
 #include "core/message_bus.h"
 #include "core/message_bus_tap.h"
 
 #define TAG "velaclaw_client"
-#define CLIENT_CHANNEL "local_client"
+#define CLIENT_CHANNEL AGENT_CHAN_LOCAL_CLIENT
 
 struct velaclaw_client_s {
     char app_id[32];
