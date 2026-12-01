@@ -897,6 +897,9 @@ static void send_working_status(const agent_msg_t* msg, int iteration)
 #ifdef CONFIG_FEATURE_SYSTEM_VELACLAW
         || strcmp(msg->channel, AGENT_CHAN_QUICKAPP) == 0
 #endif
+        /* velaclaw SDK callback is one-shot: a status phrase would
+         * be delivered instead of the real reply. */
+        || strcmp(msg->channel, AGENT_CHAN_LOCAL_CLIENT) == 0
         || strcmp(msg->channel, AGENT_CHAN_WEIXIN) == 0) {
         return;
     }

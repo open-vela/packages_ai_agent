@@ -293,6 +293,7 @@
 #define AGENT_CHAN_FEISHU "feishu"
 #define AGENT_CHAN_MQTT "mqtt"
 #define AGENT_CHAN_WEIXIN "weixin"
+#define AGENT_CHAN_LOCAL_CLIENT "local_client"
 #ifdef CONFIG_FEATURE_SYSTEM_VELACLAW
 #define AGENT_CHAN_QUICKAPP "quickapp"
 #endif
