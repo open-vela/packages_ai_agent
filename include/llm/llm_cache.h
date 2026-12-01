@@ -26,14 +26,13 @@ extern "C" {
 /**
  * Simple LLM response cache — 8-slot LRU with TTL.
  *
- * Key: djb2 hash of first 64 chars of prompt.
+ * Key: djb2 hash of the whole prompt.
  * Value: cached response text (strdup'd).
  * TTL: 300 seconds.
  */
 
 #define LLM_CACHE_SLOTS 8
 #define LLM_CACHE_TTL_SEC 300
-#define LLM_CACHE_KEY_LEN 64
 
 /**
  * Initialize the cache (call once at startup).
